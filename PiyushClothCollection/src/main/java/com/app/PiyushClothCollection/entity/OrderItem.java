@@ -19,10 +19,10 @@ public class OrderItem {
     private String id;
 
     @DBRef
-    private Order order;
+    private Order orderId;
 
     @DBRef
-    private ProductVariant variant;
+    private ProductVariant variantId;
 
     private BigDecimal unitPrice;
 
@@ -31,4 +31,62 @@ public class OrderItem {
     private BigDecimal itemDiscount; // nullable
 
     private LocalDateTime createdAt;
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public Order getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(Order orderId) {
+		this.orderId = orderId;
+	}
+
+	public ProductVariant getVariantId() {
+		return variantId;
+	}
+
+	public void setVariantId(ProductVariant variantId) {
+		this.variantId = variantId;
+	}
+
+	public BigDecimal getUnitPrice() {
+		return unitPrice;
+	}
+
+	public void setUnitPrice(BigDecimal unitPrice) {
+		this.unitPrice = unitPrice;
+	}
+
+	public Integer getQuantity() {
+		return quantity;
+	}
+
+	public void setQuantity(Integer quantity) {
+		this.quantity = quantity;
+	}
+
+	public BigDecimal getItemDiscount() {
+		return itemDiscount;
+	}
+
+	public void setItemDiscount(BigDecimal itemDiscount) {
+		this.itemDiscount = itemDiscount;
+	}
+
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+    
+    
 }

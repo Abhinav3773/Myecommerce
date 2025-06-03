@@ -18,12 +18,54 @@ public class CartItem {
     private String id;
 
     @DBRef
-    private User user;
+    private User userId;
 
     @DBRef
-    private ProductVariant variant;
+    private ProductVariant variantId;
 
     private Integer quantity;
 
     private LocalDateTime addedAt;
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public User getUserId() {
+		return userId;
+	}
+
+	public void setUserId(User userId) {
+		this.userId = userId;
+	}
+
+	public ProductVariant getVariantId() {
+		return variantId;
+	}
+
+	public void setVariantId(ProductVariant variantId) {
+		this.variantId = variantId;
+	}
+
+	public Integer getQuantity() {
+		return quantity;
+	}
+
+	public void setQuantity(Integer quantity) {
+		this.quantity = quantity;
+	}
+
+	public LocalDateTime getAddedAt() {
+		return addedAt;
+	}
+
+	public void setAddedAt(LocalDateTime addedAt) {
+		this.addedAt = addedAt;
+	}
+    
+    
 }
