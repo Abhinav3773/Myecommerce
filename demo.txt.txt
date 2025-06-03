@@ -1,1 +1,4 @@
-hey there!
+1. List to fetch all the product on the basis of category with limited info
+2. product description api 
+3. Dynamic api  according to filter to fetch the record.
+4. we need to check if we can store image in mongo using bson and fetch that in api call, or any alternate option from frontend.
