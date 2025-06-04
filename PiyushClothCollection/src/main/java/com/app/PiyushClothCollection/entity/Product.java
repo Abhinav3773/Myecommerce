@@ -1,17 +1,11 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.DBRef;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "products")
 public class Product {
 
@@ -22,28 +16,34 @@ public class Product {
 
     private String name;
 
-    private String description; // optional
+    private String description; 
 
-//    @DBRef
-    private Category categoryId;
-
-//    @DBRef
-    private Subcategory subcategoryId; // optional
+    private String categoryId;
 
     private BigDecimal basePrice;
 
-    private Integer discountPercent; // nullable
+    private Integer discountPercent; 
 
-    private Integer taxPercent; // nullable, default 18%
+    private Integer taxPercent; 
 
-    private Status status;
+    private String status;
 
     private LocalDateTime createdAt;
+    
+    private String color;  
+    
+    private String work;   
+    
+    private String type;   
+    
+    private String fabric; 
+    
+    private int stock;
 
-    public enum Status {
-        ACTIVE,
-        INACTIVE
-    }
+//    public enum Status {
+//        ACTIVE,
+//        INACTIVE
+//    }
 
 	public String getId() {
 		return id;
@@ -77,20 +77,12 @@ public class Product {
 		this.description = description;
 	}
 
-	public Category getCategoryId() {
+	public String getCategoryId() {
 		return categoryId;
 	}
 
-	public void setCategoryId(Category categoryId) {
+	public void setCategoryId(String categoryId) {
 		this.categoryId = categoryId;
-	}
-
-	public Subcategory getSubcategoryId() {
-		return subcategoryId;
-	}
-
-	public void setSubcategoryId(Subcategory subcategoryId) {
-		this.subcategoryId = subcategoryId;
 	}
 
 	public BigDecimal getBasePrice() {
@@ -117,11 +109,11 @@ public class Product {
 		this.taxPercent = taxPercent;
 	}
 
-	public Status getStatus() {
+	public String getStatus() {
 		return status;
 	}
 
-	public void setStatus(Status status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
 
@@ -131,6 +123,46 @@ public class Product {
 
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
+	}
+
+	public String getColor() {
+		return color;
+	}
+
+	public void setColor(String color) {
+		this.color = color;
+	}
+
+	public String getWork() {
+		return work;
+	}
+
+	public void setWork(String work) {
+		this.work = work;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public String getFabric() {
+		return fabric;
+	}
+
+	public void setFabric(String fabric) {
+		this.fabric = fabric;
+	}
+
+	public int getStock() {
+		return stock;
+	}
+
+	public void setStock(int stock) {
+		this.stock = stock;
 	}
     
     

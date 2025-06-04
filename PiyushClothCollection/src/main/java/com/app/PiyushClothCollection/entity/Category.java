@@ -6,21 +6,18 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+
 @Document(collection = "categories")
 public class Category {
 
     @Id
     private String id;
+    
+    private String categoryId;
 
-    private String name;
+    private String categoryName;
 
-    private String description; // nullable
-
-    private String imageUrl; // nullable
+    private String description;
 
     private String createdAt;
 
@@ -32,12 +29,20 @@ public class Category {
 		this.id = id;
 	}
 
-	public String getName() {
-		return name;
+	public String getCategoryId() {
+		return categoryId;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setCategoryId(String categoryId) {
+		this.categoryId = categoryId;
+	}
+
+	public String getCategoryName() {
+		return categoryName;
+	}
+
+	public void setCategoryName(String categoryName) {
+		this.categoryName = categoryName;
 	}
 
 	public String getDescription() {
@@ -48,22 +53,12 @@ public class Category {
 		this.description = description;
 	}
 
-	public String getImageUrl() {
-		return imageUrl;
-	}
-
-	public void setImageUrl(String imageUrl) {
-		this.imageUrl = imageUrl;
-	}
-
 	public String getCreatedAt() {
 		return createdAt;
 	}
 
 	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
-	}
-    
-    
+	} 
     
 }
