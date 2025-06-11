@@ -1,31 +1,30 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.DBRef;
-
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Document(collection = "productVariants")
+//@Document(collection = "productVariants")
 public class ProductVariant {
 
-    @Id
-    private String id;
+//    @Id
+//    private String id;
+    
+    private String variantId;
 
-    @DBRef
-    private Product productId;
+    private String productId;
 
     private String sku;
 
     private String size;  // e.g. “S”, “M”, “L” (nullable)
 
     private String color; // nullable
+    
+    private String work;
+    
+    private String type;
+    
+    private String fabric;
+    
+    private String barcode;
 
     private BigDecimal additionalPrice; // can be 0
 
@@ -33,26 +32,24 @@ public class ProductVariant {
 
     private Integer threshold; // when stock ≤ threshold, show low-stock
 
-    private String barcode; // nullable
+    private String warehouseId; // which warehouse holds this SKU
 
-    @DBRef
-    private Warehouse warehouseId; // which warehouse holds this SKU
+    private String createdAt;
 
-    private LocalDateTime createdAt;
 
-	public String getId() {
-		return id;
+	public String getVariantId() {
+		return variantId;
 	}
 
-	public void setId(String id) {
-		this.id = id;
+	public void setVariantId(String variantId) {
+		this.variantId = variantId;
 	}
 
-	public Product getProductId() {
+	public String getProductId() {
 		return productId;
 	}
 
-	public void setProductId(Product productId) {
+	public void setProductId(String productId) {
 		this.productId = productId;
 	}
 
@@ -80,6 +77,38 @@ public class ProductVariant {
 		this.color = color;
 	}
 
+	public String getWork() {
+		return work;
+	}
+
+	public void setWork(String work) {
+		this.work = work;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public String getFabric() {
+		return fabric;
+	}
+
+	public void setFabric(String fabric) {
+		this.fabric = fabric;
+	}
+
+	public String getBarcode() {
+		return barcode;
+	}
+
+	public void setBarcode(String barcode) {
+		this.barcode = barcode;
+	}
+
 	public BigDecimal getAdditionalPrice() {
 		return additionalPrice;
 	}
@@ -104,30 +133,21 @@ public class ProductVariant {
 		this.threshold = threshold;
 	}
 
-	public String getBarcode() {
-		return barcode;
-	}
-
-	public void setBarcode(String barcode) {
-		this.barcode = barcode;
-	}
-
-	public Warehouse getWarehouseId() {
+	public String getWarehouseId() {
 		return warehouseId;
 	}
 
-	public void setWarehouseId(Warehouse warehouseId) {
+	public void setWarehouseId(String warehouseId) {
 		this.warehouseId = warehouseId;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
-    
-    
-    
+
+	
 }

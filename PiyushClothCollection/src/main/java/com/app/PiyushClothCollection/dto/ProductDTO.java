@@ -2,45 +2,38 @@ package com.app.PiyushClothCollection.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.app.PiyushClothCollection.entity.Product;
+import com.app.PiyushClothCollection.entity.ProductVariant;
 
 
 public class ProductDTO {
+	
 	private String id;
     
     private String productId;
 
     private String name;
 
-    private String description; // optional
+    private String description; 
 
     private String categoryId;
 
     private BigDecimal basePrice;
 
-    private Integer discountPercent; // nullable
+    private Integer discountPercent; 
 
-    private Integer taxPercent; // nullable, default 18%
+    private Integer taxPercent; 
 
     private String status;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
     
-    private String color;  // (Blue/ Red/ Pink...)
+    private String supplierId;
     
-    private String work;   // (Plain/ Printed/ Sequence...)
-    
-    private String type;   // (Banarasi/ Ambroidery.....)
-    
-    private String fabric; // (Silk/ Cotton...)
-    
-    private int stock;
-
-//    public enum Status {
-//        ACTIVE,
-//        INACTIVE
-//    }
+    List<ProductVariant> productVariants;
 
 	public String getId() {
 		return id;
@@ -106,8 +99,6 @@ public class ProductDTO {
 		this.taxPercent = taxPercent;
 	}
 
-	
-
 	public String getStatus() {
 		return status;
 	}
@@ -116,73 +107,45 @@ public class ProductDTO {
 		this.status = status;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
 
-	public String getColor() {
-		return color;
+	public String getSupplierId() {
+		return supplierId;
 	}
 
-	public void setColor(String color) {
-		this.color = color;
+	public void setSupplierId(String supplierId) {
+		this.supplierId = supplierId;
 	}
 
-	public String getWork() {
-		return work;
-	}
-
-	public void setWork(String work) {
-		this.work = work;
-	}
-
-	public String getType() {
-		return type;
-	}
-
-	public void setType(String type) {
-		this.type = type;
-	}
-
-	public String getFabric() {
-		return fabric;
-	}
-
-	public void setFabric(String fabric) {
-		this.fabric = fabric;
-	}
-
-	public int getStock() {
-		return stock;
-	}
-
-	public void setStock(int stock) {
-		this.stock = stock;
-	}
-    
 	
-	
+	public List<ProductVariant> getProductVariants() {
+		return productVariants;
+	}
+
+	public void setProductVariants(List<ProductVariant> productVariants) {
+		this.productVariants = productVariants;
+	}
+
 	public static ProductDTO fromEntity(Product product) {
 		ProductDTO productDTO = new ProductDTO();
 		productDTO.setId(product.getId());
 		productDTO.setBasePrice(product.getBasePrice());
 		productDTO.setCategoryId(product.getCategoryId());
-		productDTO.setColor(product.getColor());
 		productDTO.setCreatedAt(product.getCreatedAt());
 		productDTO.setDescription(product.getDescription());
 		productDTO.setDiscountPercent(product.getDiscountPercent());
-		productDTO.setFabric(product.getFabric());
 		productDTO.setName(product.getName());
 		productDTO.setProductId(product.getProductId());
 		productDTO.setStatus(product.getStatus());
-		productDTO.setStock(product.getStock());
 		productDTO.setTaxPercent(product.getTaxPercent());
-		productDTO.setType(product.getType());
-		productDTO.setWork(product.getWork());
+		productDTO.setSupplierId(product.getSupplierId());
+		productDTO.setProductVariants(product.getProductVariants());
 		
 		return productDTO;
 		
@@ -193,18 +156,16 @@ public class ProductDTO {
 		product.setId(null);
 		product.setBasePrice(productDTO.getBasePrice());
 		product.setCategoryId(productDTO.getCategoryId());
-		product.setColor(productDTO.getColor());
 		product.setCreatedAt(productDTO.getCreatedAt());
 		product.setDescription(productDTO.getDescription());
 		product.setDiscountPercent(productDTO.getDiscountPercent());
-		product.setFabric(productDTO.getFabric());
 		product.setName(productDTO.getName());
 		product.setProductId(productDTO.getProductId());
 		product.setStatus(productDTO.getStatus());
-		product.setStock(productDTO.getStock());
 		product.setTaxPercent(productDTO.getTaxPercent());
-		product.setType(productDTO.getType());
-		product.setWork(productDTO.getWork());
+		product.setSupplierId(productDTO.getSupplierId());
+		product.setProductVariants(productDTO.getProductVariants());
+		
 		return product;
 		
 	}

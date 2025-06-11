@@ -2,13 +2,27 @@ package com.app.PiyushClothCollection.repository;
 
 import java.util.List;
 
+import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.app.PiyushClothCollection.entity.Product;
+import com.app.PiyushClothCollection.entity.ProductVariant;
 
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String>{
+	
 	List<Product> findByCategoryId(String categoryId);
+	
+//	@Query("{ 'productVariants.variantId': ?0 }")
+//    Product findByVariantId(String variantId);
+	
+	@Aggregation(pipeline = {
+	        "{ $unwind: '$productVariants' }",
+	        "{ $match: { 'productVariants.variantId': ?0 } }",
+	        "{ $replaceRoot: { newRoot: '$productVariants' } }"
+	    })
+	    ProductVariant findVariantByVariantId(String variantId);
 
 }

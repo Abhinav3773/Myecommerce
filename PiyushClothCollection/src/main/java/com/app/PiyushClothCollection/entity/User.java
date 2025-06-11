@@ -1,15 +1,10 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "users")
 public class User {
 
@@ -25,14 +20,9 @@ public class User {
     /**
      * Either "USER" or "ADMIN"
      */
-    private Role role;
+    private String role;
 
-    private LocalDateTime createdAt;
-
-    public enum Role {
-        USER,
-        ADMIN
-    }
+    private String createdAt;
 
 	public String getId() {
 		return id;
@@ -66,21 +56,23 @@ public class User {
 		this.passwordHash = passwordHash;
 	}
 
-	public Role getRole() {
+	public String getRole() {
 		return role;
 	}
 
-	public void setRole(Role role) {
+	public void setRole(String role) {
 		this.role = role;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
+
+	
     
     
 }

@@ -3,8 +3,11 @@ package com.app.PiyushClothCollection.entity;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import com.app.PiyushClothCollection.dto.RefProdVariant;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Document(collection = "products")
 public class Product {
@@ -28,22 +31,11 @@ public class Product {
 
     private String status;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
     
-    private String color;  
+    private String supplierId;
     
-    private String work;   
-    
-    private String type;   
-    
-    private String fabric; 
-    
-    private int stock;
-
-//    public enum Status {
-//        ACTIVE,
-//        INACTIVE
-//    }
+    List<ProductVariant> productVariants;
 
 	public String getId() {
 		return id;
@@ -117,54 +109,42 @@ public class Product {
 		this.status = status;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
 
-	public String getColor() {
-		return color;
+	public String getSupplierId() {
+		return supplierId;
 	}
 
-	public void setColor(String color) {
-		this.color = color;
+	public void setSupplierId(String supplierId) {
+		this.supplierId = supplierId;
 	}
 
-	public String getWork() {
-		return work;
+	public List<ProductVariant> getProductVariants() {
+		return productVariants;
 	}
 
-	public void setWork(String work) {
-		this.work = work;
+	public void setProductVariants(List<ProductVariant> productVariants) {
+		this.productVariants = productVariants;
 	}
 
-	public String getType() {
-		return type;
-	}
+	
 
-	public void setType(String type) {
-		this.type = type;
-	}
+	
 
-	public String getFabric() {
-		return fabric;
-	}
-
-	public void setFabric(String fabric) {
-		this.fabric = fabric;
-	}
-
-	public int getStock() {
-		return stock;
-	}
-
-	public void setStock(int stock) {
-		this.stock = stock;
-	}
     
+
+//    public enum Status {
+//        ACTIVE,
+//        INACTIVE
+//    }
+
     
+	
     
 }

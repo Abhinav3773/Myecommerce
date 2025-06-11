@@ -1,32 +1,29 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
-import org.springframework.data.mongodb.core.mapping.DBRef;
 
-import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "addresses")
 public class Address {
 
 	@Id
-    private String id; // Maps to MongoDB's _id (ObjectId)
+    private String id; 
 
-    @Field("address_id")
-    private String addressId; // Maps to address_id in MongoDB
+    private String addressId; 
 
-    @Field("user_id")
-    private String userId; // Maps to user_id in MongoDB (not using DBRef here)
+    private String userId; 
+    
+    private String primaryPhone;
+    
+    private String secondaryPhone;
+    
+    private String email;
 
     private String line1;
 
-    private String line2; // nullable
+    private String line2; 
 
     private String city;
 
@@ -36,7 +33,7 @@ public class Address {
 
     private String country;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
 
 	public String getId() {
 		return id;
@@ -110,13 +107,39 @@ public class Address {
 		this.country = country;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
+
+	public String getPrimaryPhone() {
+		return primaryPhone;
+	}
+
+	public void setPrimaryPhone(String primaryPhone) {
+		this.primaryPhone = primaryPhone;
+	}
+
+	public String getSecondaryPhone() {
+		return secondaryPhone;
+	}
+
+	public void setSecondaryPhone(String secondaryPhone) {
+		this.secondaryPhone = secondaryPhone;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	
     
   
 }

@@ -30,18 +30,31 @@ public class ProductAPI {
 	private ProductService productService;	
 	
 //  1. Fetch All Product : fetch a list of all products on the basis of category(saree/suit....) with limited info :plp
-	 
 	
+	@GetMapping("/get-all-prod")
+    public ResponseEntity<List<ProductDTO>> getAllProduct() throws IOException{
+		List<ProductDTO> productDTO = productService.getAllProduct();
+    	return new ResponseEntity<>(productDTO, HttpStatus.OK);
+    }
 
 	
-//	description api : fetch all the details of the product
-//	http://localhost:8080/product/get-prod/68409c8fe4ea7b4e8a1fcdcd
+// Fetch all the details of the product with all variants
 	
 	@GetMapping("/get-prod/{id}")
     public ResponseEntity<ProductDTO> getProduct(@PathVariable String id) throws IOException{
     	ProductDTO productDTO = productService.getProduct(id);
     	return new ResponseEntity<>(productDTO, HttpStatus.OK);
     }
+	
+// Fetch a specific variant of a product
+	
+	@GetMapping("/get-prod/{id}/{variantId}")
+    public ResponseEntity<ProductDTO> getProductWithVariant(@PathVariable String id, @PathVariable String variantId) throws IOException{
+    	ProductDTO productDTO = productService.getProductWithVariant(id,variantId);
+    	return new ResponseEntity<>(productDTO, HttpStatus.OK);
+    }
+	
+	
 	
 //	To Add a new product 
 //	http://localhost:8080/product/create-prod
@@ -53,7 +66,6 @@ public class ProductAPI {
     }
 
 //    To Update any product
-//    http://localhost:8080/product/update-prod/6840b548966c32ab2bc46c5c
     
     @PutMapping("/update-prod/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable String id, @RequestBody ProductDTO productDTO) throws IOException{
@@ -61,11 +73,20 @@ public class ProductAPI {
     	return new ResponseEntity<>(product, HttpStatus.OK);
     }
 
+
 //    To Remove any Product
     
     @DeleteMapping("remove-prod/{id}")
     public ResponseEntity<Product> deleteProduct(@PathVariable String id) throws IOException{
     	Product product = productService.deleteProduct(id);
+    	return new ResponseEntity<>(product, HttpStatus.CREATED);
+    }
+    
+//    To Remove any Variant 
+    
+    @DeleteMapping("remove-prod/{id}/{variantId}")
+    public ResponseEntity<Product> deleteProductVariant(@PathVariable String id, @PathVariable String variantId) throws IOException{
+    	Product product = productService.deleteProductVariant(id,variantId);
     	return new ResponseEntity<>(product, HttpStatus.CREATED);
     }
     

@@ -1,11 +1,18 @@
 package com.app.PiyushClothCollection.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
+import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
+import org.springframework.data.mongodb.core.aggregation.AggregationResults;
+import org.springframework.data.mongodb.core.aggregation.ProjectionOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
@@ -14,8 +21,13 @@ import org.springframework.transaction.annotation.Transactional;
 import com.app.PiyushClothCollection.dto.ProductDTO;
 import com.app.PiyushClothCollection.entity.Category;
 import com.app.PiyushClothCollection.entity.Product;
+import com.app.PiyushClothCollection.entity.ProductVariant;
 import com.app.PiyushClothCollection.repository.CategoryRepository;
 import com.app.PiyushClothCollection.repository.ProductRepository;
+import com.app.PiyushClothCollection.repository.ProductVariantRepository;
+import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
+
+
 import java.util.stream.Collectors;
 
 @Service
@@ -26,24 +38,46 @@ public class ProductServiceImpl implements ProductService{
 	private ProductRepository productRepository;
 	
 	@Autowired
+	private ProductVariantRepository productVarientRepository;
+	
+	@Autowired
 	private CategoryRepository categoryRepository;
 	
 	@Autowired
 	private MongoTemplate mongoTemplate;
+	
+	@Override
+	public List<ProductDTO> getAllProduct() throws IOException {
+		List<Product> productList = productRepository.findAll();
+		List<ProductDTO> productDTOList = new ArrayList<>();
+		productList.forEach(prod -> {
+			ProductDTO productDTO = ProductDTO.fromEntity(prod);
+			productDTOList.add(productDTO);
+		});
+		return productDTOList;
+	}
+
 
 	@Override
 	public ProductDTO getProduct(String id) throws IOException {
 		Product product = productRepository.findById(id).orElseThrow(()-> new IOException("Product not found.."));
+		System.out.println("Product : " + product.getProductVariants().get(0).getVariantId());
+		ProductDTO productDTO = ProductDTO.fromEntity(product);
+		return productDTO;
+	}
+	
+	@Override
+	public ProductDTO getProductWithVariant(String id, String variantId) throws IOException {
+		Product product = productRepository.findById(id).orElseThrow(()-> new IOException("Product not found.."));
+		ProductVariant productVariant = productRepository.findVariantByVariantId(variantId);
+		product.setProductVariants(List.of(productVariant));
 		ProductDTO productDTO = ProductDTO.fromEntity(product);
 		return productDTO;
 	}
 
+
 	@Override
 	public Product createProduct(ProductDTO productDTO) throws IOException {
-//		Product checkProduct = productRepository.findById(productDTO.getId()).orElse(null);
-//		if(checkProduct != null) {
-//			throw new IOException ("Product Already Exsist");
-//		}
 		Product product = ProductDTO.toEntity(productDTO);
 		productRepository.save(product);
 		return product;
@@ -55,18 +89,16 @@ public class ProductServiceImpl implements ProductService{
 		product.setId(productDTO.getId());
 		product.setBasePrice(productDTO.getBasePrice());
 		product.setCategoryId(productDTO.getCategoryId());
-		product.setColor(productDTO.getColor());
 		product.setCreatedAt(productDTO.getCreatedAt());
 		product.setDescription(productDTO.getDescription());
 		product.setDiscountPercent(productDTO.getDiscountPercent());
-		product.setFabric(productDTO.getFabric());
 		product.setName(productDTO.getName());
 		product.setProductId(productDTO.getProductId());
 		product.setStatus(productDTO.getStatus());
-		product.setStock(productDTO.getStock());
 		product.setTaxPercent(productDTO.getTaxPercent());
-		product.setType(productDTO.getType());
-		product.setWork(productDTO.getWork());
+		product.setSupplierId(productDTO.getSupplierId());
+		
+		product.setProductVariants(productDTO.getProductVariants());
 		productRepository.save(product);
 		return product;
 	}
@@ -76,6 +108,26 @@ public class ProductServiceImpl implements ProductService{
 		Product product = productRepository.findById(id).orElseThrow(()-> new IOException("Product not found.."));
 		productRepository.deleteById(id);
 		return product;
+	}
+	
+	@Override
+	public Product deleteProductVariant(String id, String variantId) throws IOException {
+		Product product = productRepository.findById(id)
+		        .orElseThrow(() -> new IOException("Product not found.."));
+
+		    // Remove the variant with the given variantId
+		    List<ProductVariant> updatedVariants = product.getProductVariants().stream()
+		        .filter(variant -> !variant.getVariantId().equals(variantId))
+		        .collect(Collectors.toList());
+
+		    // If no variant was removed, throw exception
+		    if (updatedVariants.size() == product.getProductVariants().size()) {
+		        throw new IOException("Variant not found for this product.");
+		    }
+
+		    product.setProductVariants(updatedVariants);
+		    productRepository.save(product);
+		    return product;
 	}
 
 	@Override
@@ -94,24 +146,81 @@ public class ProductServiceImpl implements ProductService{
 
 	}
 
+//	@Override
+//	public List<Product> filterProducts(String color, String work, String type, String fabric) {
+//	    Query query = new Query();
+//
+//	    if (color != null && !color.isEmpty()) {
+//	        query.addCriteria(Criteria.where("productVariants.color").regex("^" + color + "$", "i")); // case-insensitive match
+//	    }
+//	    if (work != null && !work.isEmpty()) {
+//	        query.addCriteria(Criteria.where("productVariants.work").regex("^" + work + "$", "i"));
+//	    }
+//	    if (type != null && !type.isEmpty()) {
+//	        query.addCriteria(Criteria.where("productVariants.type").regex("^" + type + "$", "i"));
+//	    }
+//	    if (fabric != null && !fabric.isEmpty()) {
+//	        query.addCriteria(Criteria.where("productVariants.fabric").regex("^" + fabric + "$", "i"));
+//	    }
+//	    return mongoTemplate.find(query, Product.class);
+//	}
+	
+
 	@Override
 	public List<Product> filterProducts(String color, String work, String type, String fabric) {
 	    Query query = new Query();
 
+	    // Build criteria for at least one matching variant
+	    List<Criteria> variantCriteria = new ArrayList<>();
 	    if (color != null && !color.isEmpty()) {
-	        query.addCriteria(Criteria.where("color").regex("^" + color + "$", "i")); // case-insensitive match
+	        variantCriteria.add(Criteria.where("productVariants.color").regex("^" + color + "$", "i"));
 	    }
 	    if (work != null && !work.isEmpty()) {
-	        query.addCriteria(Criteria.where("work").regex("^" + work + "$", "i"));
+	        variantCriteria.add(Criteria.where("productVariants.work").regex("^" + work + "$", "i"));
 	    }
 	    if (type != null && !type.isEmpty()) {
-	        query.addCriteria(Criteria.where("type").regex("^" + type + "$", "i"));
+	        variantCriteria.add(Criteria.where("productVariants.type").regex("^" + type + "$", "i"));
 	    }
 	    if (fabric != null && !fabric.isEmpty()) {
-	        query.addCriteria(Criteria.where("fabric").regex("^" + fabric + "$", "i"));
+	        variantCriteria.add(Criteria.where("productVariants.fabric").regex("^" + fabric + "$", "i"));
+	    }
+	    if (!variantCriteria.isEmpty()) {
+	        query.addCriteria(new Criteria().andOperator(variantCriteria.toArray(new Criteria[0])));
 	    }
 
-	    return mongoTemplate.find(query, Product.class);
+	    List<Product> products = mongoTemplate.find(query, Product.class);
+
+	    // Now filter productVariants in-memory for each product
+	    return products.stream().map(product -> {
+	        List<ProductVariant> filteredVariants = product.getProductVariants().stream()
+	            .filter(variant -> {
+	                boolean matches = true;
+	                if (color != null && !color.isEmpty()) {
+	                    matches &= variant.getColor() != null && variant.getColor().equalsIgnoreCase(color);
+	                }
+	                if (work != null && !work.isEmpty()) {
+	                    matches &= variant.getWork() != null && variant.getWork().equalsIgnoreCase(work);
+	                }
+	                if (type != null && !type.isEmpty()) {
+	                    matches &= variant.getType() != null && variant.getType().equalsIgnoreCase(type);
+	                }
+	                if (fabric != null && !fabric.isEmpty()) {
+	                    matches &= variant.getFabric() != null && variant.getFabric().equalsIgnoreCase(fabric);
+	                }
+	                return matches;
+	            })
+	            
+	            .collect(Collectors.toList());
+	        product.setProductVariants(filteredVariants);
+	        return product;
+	    }).filter(product -> !product.getProductVariants().isEmpty())
+	      .collect(Collectors.toList());
 	}
+
+	
+	
+
+
+	
 
 }
