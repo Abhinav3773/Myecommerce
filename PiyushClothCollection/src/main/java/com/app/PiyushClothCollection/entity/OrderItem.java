@@ -1,36 +1,26 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.DBRef;
-
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Document(collection = "orderItems")
+//@Document(collection = "orderItems")
 public class OrderItem {
 
-    @Id
+//    @Id
     private String id;
 
-    @DBRef
-    private Order orderId;
+    private String orderId;
+    
+    private String productId;
 
-    @DBRef
-    private ProductVariant variantId;
+    private String variantId;
 
     private BigDecimal unitPrice;
 
     private Integer quantity;
 
-    private BigDecimal itemDiscount; // nullable
+    private BigDecimal itemDiscount;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
 
 	public String getId() {
 		return id;
@@ -39,22 +29,7 @@ public class OrderItem {
 	public void setId(String id) {
 		this.id = id;
 	}
-
-	public Order getOrderId() {
-		return orderId;
-	}
-
-	public void setOrderId(Order orderId) {
-		this.orderId = orderId;
-	}
-
-	public ProductVariant getVariantId() {
-		return variantId;
-	}
-
-	public void setVariantId(ProductVariant variantId) {
-		this.variantId = variantId;
-	}
+	
 
 	public BigDecimal getUnitPrice() {
 		return unitPrice;
@@ -80,13 +55,39 @@ public class OrderItem {
 		this.itemDiscount = itemDiscount;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
+	}
+
+	public String getVariantId() {
+		return variantId;
+	}
+
+	public void setVariantId(String variantId) {
+		this.variantId = variantId;
+	}
+
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
+
+	public String getProductId() {
+		return productId;
+	}
+
+	public void setProductId(String productId) {
+		this.productId = productId;
+	}
+
+	
     
     
 }

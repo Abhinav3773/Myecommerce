@@ -1,57 +1,44 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.DBRef;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "orders")
 public class Order {
 
     @Id
-    private String id;
+private String id;
+    
+    private String orderId;
 
-    @DBRef
-    private User userId;
+    private String userId;
 
-    @DBRef
-    private Address addressId;
+    private String addressId;
 
-    private LocalDateTime orderDate;
+    private String orderDate;
 
-    private Status status;
+    private String status;
 
     private BigDecimal subtotal;
 
-    private BigDecimal discountAmount; // nullable
+    private BigDecimal discountAmount; 
 
-    private BigDecimal taxAmount; // nullable
+    private BigDecimal taxAmount; 
 
-    private BigDecimal shippingCharge; // default 0 if missing
+    private BigDecimal shippingCharge; 
 
     private BigDecimal totalAmount;
 
-    private PaymentMethod paymentMethod;
+    private String paymentMethod;
 
-    private PaymentStatus paymentStatus;
+    private String paymentStatus;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
 
-    /**
-     * Optionally embed items if you prefer denormalized documents:
-     * @DBRef private List<OrderItem> items;
-     */
-    // We’ll keep items in a separate collection:
-    // 1→N relationship: one Order → many OrderItems 
-    @DBRef
     private List<OrderItem> orderItems;
 
     public enum Status {
@@ -86,36 +73,28 @@ public class Order {
 		this.id = id;
 	}
 
-	public User getUserId() {
+	public String getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
+	}
+
+	public String getUserId() {
 		return userId;
 	}
 
-	public void setUserId(User userId) {
+	public void setUserId(String userId) {
 		this.userId = userId;
 	}
 
-	public Address getAddressId() {
+	public String getAddressId() {
 		return addressId;
 	}
 
-	public void setAddressId(Address addressId) {
+	public void setAddressId(String addressId) {
 		this.addressId = addressId;
-	}
-
-	public LocalDateTime getOrderDate() {
-		return orderDate;
-	}
-
-	public void setOrderDate(LocalDateTime orderDate) {
-		this.orderDate = orderDate;
-	}
-
-	public Status getStatus() {
-		return status;
-	}
-
-	public void setStatus(Status status) {
-		this.status = status;
 	}
 
 	public BigDecimal getSubtotal() {
@@ -158,27 +137,11 @@ public class Order {
 		this.totalAmount = totalAmount;
 	}
 
-	public PaymentMethod getPaymentMethod() {
-		return paymentMethod;
-	}
-
-	public void setPaymentMethod(PaymentMethod paymentMethod) {
-		this.paymentMethod = paymentMethod;
-	}
-
-	public PaymentStatus getPaymentStatus() {
-		return paymentStatus;
-	}
-
-	public void setPaymentStatus(PaymentStatus paymentStatus) {
-		this.paymentStatus = paymentStatus;
-	}
-
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
 
@@ -190,6 +153,37 @@ public class Order {
 		this.orderItems = orderItems;
 	}
     
+	public String getOrderDate() {
+		return orderDate;
+	}
+
+	public void setOrderDate(String orderDate) {
+		this.orderDate = orderDate;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getPaymentMethod() {
+		return paymentMethod;
+	}
+
+	public void setPaymentMethod(String paymentMethod) {
+		this.paymentMethod = paymentMethod;
+	}
+
+	public String getPaymentStatus() {
+		return paymentStatus;
+	}
+
+	public void setPaymentStatus(String paymentStatus) {
+		this.paymentStatus = paymentStatus;
+	}
     
     
     

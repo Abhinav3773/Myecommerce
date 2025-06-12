@@ -10,6 +10,8 @@ import com.app.PiyushClothCollection.entity.Category;
 @Repository
 public interface CategoryRepository extends MongoRepository<Category, String> {
 	Optional<Category> findByCategoryNameIgnoreCase(String categoryName);
+	
+	Optional<Category> findByCategoryId(String categoryId);
 
 }
 
