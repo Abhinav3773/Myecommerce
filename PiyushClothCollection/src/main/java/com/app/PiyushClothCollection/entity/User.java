@@ -3,8 +3,6 @@ package com.app.PiyushClothCollection.entity;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.time.LocalDateTime;
-
 @Document(collection = "users")
 public class User {
 
@@ -15,11 +13,10 @@ public class User {
 
     private String email;
 
-    private String passwordHash;
+    private String phone; 
 
-    /**
-     * Either "USER" or "ADMIN"
-     */
+    private String otp; 
+
     private String role;
 
     private String createdAt;
@@ -48,12 +45,20 @@ public class User {
 		this.email = email;
 	}
 
-	public String getPasswordHash() {
-		return passwordHash;
+	public String getPhone() {
+		return phone;
 	}
 
-	public void setPasswordHash(String passwordHash) {
-		this.passwordHash = passwordHash;
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public String getOtp() {
+		return otp;
+	}
+
+	public void setOtp(String otp) {
+		this.otp = otp;
 	}
 
 	public String getRole() {
@@ -71,9 +76,6 @@ public class User {
 	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
-
-	
     
     
 }
-

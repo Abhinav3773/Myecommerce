@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.app.PiyushClothCollection.dto.OrderDTO;
 import com.app.PiyushClothCollection.entity.Order;
 import com.app.PiyushClothCollection.service.OrderService;
 
@@ -46,23 +47,19 @@ public class OrderAPI {
     }
 
     // Place a new order
-    @PostMapping
-    public ResponseEntity<Order> placeOrder(@RequestBody Order order) throws IOException{
+    @PostMapping("/add-order")
+    public ResponseEntity<Order> placeOrder(@RequestBody OrderDTO orderDTO) throws IOException{
         // Validate required fields
-        if (order == null || order.getUserId() == null || order.getOrderItems() == null || order.getOrderItems().isEmpty()) {
+        if (orderDTO == null || orderDTO.getUserId() == null || orderDTO.getOrderItems() == null || orderDTO.getOrderItems().isEmpty()) {
             throw new IOException("Order, userId, and orderItems are required.");
         }
-        try {
-            Order placedOrder = orderService.placeOrder(order);
+            Order placedOrder = orderService.placeOrder(orderDTO);
             return ResponseEntity.ok(placedOrder);
-        } catch (Exception e) {
-        	throw new IOException(e);
-        }
     }
 
     // Update order status
-    @PutMapping("/{orderId}/status")
-    public ResponseEntity<Order> updateOrderStatus(@PathVariable String orderId, @RequestParam String status) throws IOException{
+    @PutMapping("/update-status/{orderId}")
+    public ResponseEntity<Order> updateOrderStatus(@PathVariable String orderId, @RequestParam(name="status") String status) throws IOException{
         if (status == null || status.isEmpty()) {
             throw new IOException("Status is required.");
         }
@@ -74,7 +71,7 @@ public class OrderAPI {
     }
 
     // Update payment status
-    @PutMapping("/{orderId}/payment-status")
+    @PutMapping("/update-payment-status/{orderId}")
     public ResponseEntity<Order> updatePaymentStatus(@PathVariable String orderId, @RequestParam String paymentStatus) throws IOException{
         if (paymentStatus == null || paymentStatus.isEmpty()) {
             throw new IOException("Payment status is required.");
@@ -87,12 +84,12 @@ public class OrderAPI {
     }
 
     // Update order details (except orderId, userId, createdAt)
-    @PutMapping("/{orderId}")
-    public ResponseEntity<?> updateOrder(@PathVariable String orderId, @RequestBody Order order) throws IOException{
-        if (order == null) {
+    @PutMapping("/update-order/{orderId}")
+    public ResponseEntity<?> updateOrder(@PathVariable String orderId, @RequestBody OrderDTO orderDTO) throws IOException {
+        if (orderDTO == null) {
             throw new IOException("Order data is required.");
         }
-        Order updated = orderService.updateOrder(orderId, order);
+        Order updated = orderService.updateOrder(orderId, orderDTO);
         if (updated == null) {
             return ResponseEntity.notFound().build();
         }
@@ -100,7 +97,7 @@ public class OrderAPI {
     }
 
     // Delete an order
-    @DeleteMapping("/{orderId}")
+    @DeleteMapping("/remove/{orderId}")
     public ResponseEntity<?> deleteOrder(@PathVariable String orderId) throws IOException{
         boolean deleted = orderService.deleteOrder(orderId);
         if (!deleted) {

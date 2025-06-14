@@ -3,6 +3,7 @@ package com.app.PiyushClothCollection.service;
 import java.io.IOException;
 import java.util.List;
 
+import com.app.PiyushClothCollection.dto.OrderDTO;
 import com.app.PiyushClothCollection.entity.Order;
 
 public interface OrderService {
@@ -11,13 +12,13 @@ public interface OrderService {
 	
 	public Order getOrderByOrderId(String orderId) throws IOException;
 	
-	public Order placeOrder(Order order) throws IOException;
+	public Order placeOrder(OrderDTO orderDTO) throws IOException;
 	
 	public Order updateOrderStatus(String orderId, String status) throws IOException;
 	
 	public Order updatePaymentStatus(String orderId, String paymentStatus) throws IOException;
 	
-	public Order updateOrder(String orderId, Order updatedOrder) throws IOException;
+	public Order updateOrder(String orderId, OrderDTO orderDTO) throws IOException;
 	
 	public boolean deleteOrder(String orderId) throws IOException;
 	

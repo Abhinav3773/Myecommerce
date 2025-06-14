@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.app.PiyushClothCollection.dto.OrderDTO;
 import com.app.PiyushClothCollection.entity.Order;
 import com.app.PiyushClothCollection.entity.OrderItem;
 import com.app.PiyushClothCollection.repository.OrderRepository;
@@ -33,45 +34,48 @@ public class OrderServiceImpl implements OrderService{
     }
 
     @Override
-    public Order placeOrder(Order order) throws IOException {
-        // Validate required fields
-        if (order == null || order.getUserId() == null || order.getOrderItems() == null || order.getOrderItems().isEmpty()) {
+    public Order placeOrder(OrderDTO orderDTO) throws IOException {
+        // Validate required fields    	
+    	
+        if (orderDTO == null || orderDTO.getUserId() == null || orderDTO.getOrderItems() == null || orderDTO.getOrderItems().isEmpty()) {
             throw new IOException("Order, userId, and orderItems are required.");
         }
         // Set orderId if not set
-        if (order.getOrderId() == null || order.getOrderId().isEmpty()) {
-            order.setOrderId("ORD" + System.currentTimeMillis());
+        if (orderDTO.getOrderId() == null || orderDTO.getOrderId().isEmpty()) {
+        	orderDTO.setOrderId("ORD" + System.currentTimeMillis());
         }
         // Set createdAt and orderDate
-        order.setCreatedAt(Instant.now().toString());
-        if (order.getOrderDate() == null) {
-            order.setOrderDate(LocalDateTime.now().toString());
+        orderDTO.setCreatedAt(Instant.now().toString());
+        if (orderDTO.getOrderDate() == null) {
+        	orderDTO.setOrderDate(LocalDateTime.now().toString());
         }
         // Calculate totals if not set
-        if (order.getSubtotal() == null || order.getSubtotal().compareTo(BigDecimal.ZERO) == 0) {
+        if (orderDTO.getSubtotal() == null || orderDTO.getSubtotal().compareTo(BigDecimal.ZERO) == 0) {
             BigDecimal subtotal = BigDecimal.ZERO;
-            for (OrderItem item : order.getOrderItems()) {
+            for (OrderItem item : orderDTO.getOrderItems()) {
                 subtotal = subtotal.add(item.getUnitPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
             }
-            order.setSubtotal(subtotal);
+            orderDTO.setSubtotal(subtotal);
         }
-        if (order.getDiscountAmount() == null) order.setDiscountAmount(BigDecimal.ZERO);
-        if (order.getTaxAmount() == null) order.setTaxAmount(BigDecimal.ZERO);
-        if (order.getShippingCharge() == null) order.setShippingCharge(BigDecimal.ZERO);
-        if (order.getTotalAmount() == null || order.getTotalAmount().compareTo(BigDecimal.ZERO) == 0) {
-            BigDecimal total = order.getSubtotal()
-                    .subtract(order.getDiscountAmount())
-                    .add(order.getTaxAmount())
-                    .add(order.getShippingCharge());
-            order.setTotalAmount(total);
+        if (orderDTO.getDiscountAmount() == null) orderDTO.setDiscountAmount(BigDecimal.ZERO);
+        if (orderDTO.getTaxAmount() == null) orderDTO.setTaxAmount(BigDecimal.ZERO);
+        if (orderDTO.getShippingCharge() == null) orderDTO.setShippingCharge(BigDecimal.ZERO);
+        if (orderDTO.getTotalAmount() == null || orderDTO.getTotalAmount().compareTo(BigDecimal.ZERO) == 0) {
+            BigDecimal total = orderDTO.getSubtotal()
+                    .subtract(orderDTO.getDiscountAmount())
+                    .add(orderDTO.getTaxAmount())
+                    .add(orderDTO.getShippingCharge());
+            orderDTO.setTotalAmount(total);
         }
         // Set createdAt for order items
-        for (OrderItem item : order.getOrderItems()) {
+        for (OrderItem item : orderDTO.getOrderItems()) {
             if (item.getCreatedAt() == null) {
                 item.setCreatedAt(Instant.now().toString());
             }
-            item.setOrderId(order.getOrderId());
+            item.setOrderId(orderDTO.getOrderId());
         }
+        Order order = new Order();
+        order = OrderDTO.toEntity(orderDTO);
         return orderRepository.save(order);
     }
 
@@ -94,23 +98,21 @@ public class OrderServiceImpl implements OrderService{
     }
 
     @Override
-    public Order updateOrder(String orderId, Order updatedOrder) throws IOException{
-        Optional<Order> opt = orderRepository.findByOrderId(orderId);
-        if (opt.isEmpty()) return null;
-        Order order = opt.get();
-        // Only update allowed fields
-        order.setAddressId(updatedOrder.getAddressId());
-        order.setOrderDate(updatedOrder.getOrderDate());
-        order.setStatus(updatedOrder.getStatus());
-        order.setSubtotal(updatedOrder.getSubtotal());
-        order.setDiscountAmount(updatedOrder.getDiscountAmount());
-        order.setTaxAmount(updatedOrder.getTaxAmount());
-        order.setShippingCharge(updatedOrder.getShippingCharge());
-        order.setTotalAmount(updatedOrder.getTotalAmount());
-        order.setPaymentMethod(updatedOrder.getPaymentMethod());
-        order.setPaymentStatus(updatedOrder.getPaymentStatus());
-        order.setOrderItems(updatedOrder.getOrderItems());
-        // Do not update orderId, userId, createdAt
+    public Order updateOrder(String orderId, OrderDTO orderDTO) throws IOException{
+        Order order = orderRepository.findByOrderId(orderId).orElseThrow(() -> new IOException("Order Not Found.."));
+        
+        order.setAddressId(orderDTO.getAddressId());
+        order.setOrderDate(orderDTO.getOrderDate());
+        order.setStatus(orderDTO.getStatus());
+        order.setSubtotal(orderDTO.getSubtotal());
+        order.setDiscountAmount(orderDTO.getDiscountAmount());
+        order.setTaxAmount(orderDTO.getTaxAmount());
+        order.setShippingCharge(orderDTO.getShippingCharge());
+        order.setTotalAmount(orderDTO.getTotalAmount());
+        order.setPaymentMethod(orderDTO.getPaymentMethod());
+        order.setPaymentStatus(orderDTO.getPaymentStatus());
+        order.setOrderItems(orderDTO.getOrderItems());
+        
         return orderRepository.save(order);
     }
 
