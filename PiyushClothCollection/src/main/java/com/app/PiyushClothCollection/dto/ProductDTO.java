@@ -8,7 +8,8 @@ import java.util.List;
 import com.app.PiyushClothCollection.entity.Product;
 import com.app.PiyushClothCollection.entity.ProductVariant;
 
-
+import com.fasterxml.jackson.annotation.JsonInclude;
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductDTO {
 	
 	private String id;
@@ -146,6 +147,7 @@ public class ProductDTO {
 		productDTO.setTaxPercent(product.getTaxPercent());
 		productDTO.setSupplierId(product.getSupplierId());
 		productDTO.setProductVariants(product.getProductVariants());
+
 		
 		return productDTO;
 		
@@ -165,6 +167,7 @@ public class ProductDTO {
 		product.setTaxPercent(productDTO.getTaxPercent());
 		product.setSupplierId(productDTO.getSupplierId());
 		product.setProductVariants(productDTO.getProductVariants());
+
 		
 		return product;
 		

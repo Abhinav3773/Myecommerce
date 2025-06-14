@@ -1,6 +1,9 @@
 package com.app.PiyushClothCollection.entity;
 
+import org.springframework.data.mongodb.core.mapping.Field;
+
 import java.math.BigDecimal;
+import java.util.List;
 
 //@Document(collection = "productVariants")
 public class ProductVariant {
@@ -36,6 +39,48 @@ public class ProductVariant {
 
     private String createdAt;
 
+	private String imageId;
+
+	private String imageName;
+	@Field("imageUrl")
+	private String imageUrl;
+
+	public String getImageId() {
+		return imageId;
+	}
+
+	public void setImageId(String imageId) {
+		this.imageId = imageId;
+	}
+
+	public String getImageName() {
+		return imageName;
+	}
+
+	public void setImageName(String imageName) {
+		this.imageName = imageName;
+	}
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+
+
+
+
+	private List<ProductImage> productImages;
+
+	public List<ProductImage> getProductImages() {
+		return productImages;
+	}
+
+	public void setProductImages(List<ProductImage> productImages) {
+		this.productImages = productImages;
+	}
 
 	public String getVariantId() {
 		return variantId;

@@ -1,6 +1,7 @@
 package com.app.PiyushClothCollection.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import com.app.PiyushClothCollection.entity.ProductVariant;
 
@@ -37,10 +38,45 @@ public class ProductVariantDTO {
 
 	    private String createdAt;
 
+		private List<ProductImageDTO> productImages;
 
+		private String imageId;
+		private String imageName;
+		private String imageUrl;
 
+	public String getImageId() {
+		return imageId;
+	}
 
-		public String getVariantId() {
+	public void setImageId(String imageId) {
+		this.imageId = imageId;
+	}
+
+	public String getImageName() {
+		return imageName;
+	}
+
+	public void setImageName(String imageName) {
+		this.imageName = imageName;
+	}
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+
+	public List<ProductImageDTO> getProductImages() {
+		return productImages;
+	}
+
+	public void setProductImages(List<ProductImageDTO> productImages) {
+		this.productImages = productImages;
+	}
+
+	public String getVariantId() {
 			return variantId;
 		}
 
@@ -225,6 +261,9 @@ public class ProductVariantDTO {
 			productVariantDTO.setVariantId(productVariant.getVariantId());
 			productVariantDTO.setWarehouseId(productVariant.getWarehouseId());
 			productVariantDTO.setWork(productVariant.getWork());
+			productVariantDTO.setImageId(productVariant.getImageId());
+			productVariantDTO.setImageName(productVariant.getImageName());
+			productVariantDTO.setImageUrl(productVariant.getImageUrl());
 			
 			return productVariantDTO;
 		}
@@ -246,7 +285,8 @@ public class ProductVariantDTO {
 			productVariant.setVariantId(productVariantDTO.getVariantId());
 			productVariant.setWarehouseId(productVariantDTO.getWarehouseId());
 			productVariant.setWork(productVariantDTO.getWork());
-			
+
+
 			return productVariant;
 		}
 		
