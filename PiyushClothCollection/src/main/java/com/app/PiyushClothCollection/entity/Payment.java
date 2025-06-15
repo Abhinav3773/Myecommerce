@@ -8,28 +8,27 @@ import org.springframework.data.mongodb.core.mapping.DBRef;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "payments")
 public class Payment {
 
     @Id
     private String id;
 
-    @DBRef
-    private Order order;
+	private String paymentId;
+
+	private String userId;
+
+    private String orderId;
 
     private BigDecimal amount;
 
-    private Method method;
+    private String method;
 
-    private Status status;
+    private String status;
 
     private String transactionId; // from gateway, if any
 
-    private LocalDateTime createdAt;
+    private String createdAt;
 
     public enum Method {
         COD,
@@ -45,6 +44,7 @@ public class Payment {
         REFUNDED
     }
 
+
 	public String getId() {
 		return id;
 	}
@@ -53,12 +53,28 @@ public class Payment {
 		this.id = id;
 	}
 
-	public Order getOrder() {
-		return order;
+	public String getPaymentId() {
+		return paymentId;
 	}
 
-	public void setOrder(Order order) {
-		this.order = order;
+	public void setPaymentId(String paymentId) {
+		this.paymentId = paymentId;
+	}
+
+	public String getUserId() {
+		return userId;
+	}
+
+	public void setUserId(String userId) {
+		this.userId = userId;
+	}
+
+	public String getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
 	}
 
 	public BigDecimal getAmount() {
@@ -69,19 +85,19 @@ public class Payment {
 		this.amount = amount;
 	}
 
-	public Method getMethod() {
+	public String getMethod() {
 		return method;
 	}
 
-	public void setMethod(Method method) {
+	public void setMethod(String method) {
 		this.method = method;
 	}
 
-	public Status getStatus() {
+	public String getStatus() {
 		return status;
 	}
 
-	public void setStatus(Status status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
 
@@ -93,13 +109,11 @@ public class Payment {
 		this.transactionId = transactionId;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
-    
-    
 }

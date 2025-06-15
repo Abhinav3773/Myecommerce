@@ -1,21 +1,19 @@
 package com.app.PiyushClothCollection.entity;
 
-import lombok.*;
+import com.app.PiyushClothCollection.dto.CouponDTO;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "coupons")
 public class Coupon {
 
     @Id
     private String id;
+    
+    private String couponId;
 
     private String code;
 
@@ -27,15 +25,15 @@ public class Coupon {
 
     private BigDecimal minOrderAmount; // default 0 if missing
 
-    private LocalDate startDate; // nullable
+    private String startDate; // nullable
 
-    private LocalDate endDate; // nullable
+    private String endDate; // nullable
 
     private Integer usageLimit; // nullable
 
     private Integer usagePerUser; // nullable
 
-    private LocalDate createdAt;
+    private String createdAt;
 
 	public String getId() {
 		return id;
@@ -43,6 +41,14 @@ public class Coupon {
 
 	public void setId(String id) {
 		this.id = id;
+	}
+
+	public String getCouponId() {
+		return couponId;
+	}
+
+	public void setCouponId(String couponId) {
+		this.couponId = couponId;
 	}
 
 	public String getCode() {
@@ -85,19 +91,19 @@ public class Coupon {
 		this.minOrderAmount = minOrderAmount;
 	}
 
-	public LocalDate getStartDate() {
+	public String getStartDate() {
 		return startDate;
 	}
 
-	public void setStartDate(LocalDate startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
 
-	public LocalDate getEndDate() {
+	public String getEndDate() {
 		return endDate;
 	}
 
-	public void setEndDate(LocalDate endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 
@@ -117,13 +123,14 @@ public class Coupon {
 		this.usagePerUser = usagePerUser;
 	}
 
-	public LocalDate getCreatedAt() {
+	public String getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDate createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
+
     
     
 }
