@@ -24,7 +24,7 @@ public class AddressAPI {
 
     @Autowired
     private AddressService addressService;
-
+//new comment by dhanashri
     // Get all addresses for a user
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Address>> getAddressesByUserId(@PathVariable String userId) throws IOException{
