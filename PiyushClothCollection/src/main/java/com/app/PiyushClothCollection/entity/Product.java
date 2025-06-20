@@ -37,6 +37,7 @@ public class Product {
     
     List<ProductVariant> productVariants;
 
+
 	public String getId() {
 		return id;
 	}

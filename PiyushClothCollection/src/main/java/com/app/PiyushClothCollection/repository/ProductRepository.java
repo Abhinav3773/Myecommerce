@@ -1,6 +1,7 @@
 package com.app.PiyushClothCollection.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -14,8 +15,10 @@ import com.app.PiyushClothCollection.entity.ProductVariant;
 public interface ProductRepository extends MongoRepository<Product, String>{
 	
 	List<Product> findByCategoryId(String categoryId);
-	
-//	@Query("{ 'productVariants.variantId': ?0 }")
+
+	Optional<Product> findByProductId(String productId);
+
+	//	@Query("{ 'productVariants.variantId': ?0 }")
 //    Product findByVariantId(String variantId);
 	
 	@Aggregation(pipeline = {

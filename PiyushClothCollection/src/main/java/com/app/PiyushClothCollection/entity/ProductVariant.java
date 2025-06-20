@@ -8,9 +8,6 @@ import java.util.List;
 //@Document(collection = "productVariants")
 public class ProductVariant {
 
-//    @Id
-//    private String id;
-    
     private String variantId;
 
     private String productId;
@@ -39,48 +36,14 @@ public class ProductVariant {
 
     private String createdAt;
 
-	private String imageId;
+	private List<String> imageUrls;
 
-	private String imageName;
-	@Field("imageUrl")
-	private String imageUrl;
+	private String coverImageUrl;
 
-	public String getImageId() {
-		return imageId;
-	}
+	private String rating;
 
-	public void setImageId(String imageId) {
-		this.imageId = imageId;
-	}
+	private String review;
 
-	public String getImageName() {
-		return imageName;
-	}
-
-	public void setImageName(String imageName) {
-		this.imageName = imageName;
-	}
-
-	public String getImageUrl() {
-		return imageUrl;
-	}
-
-	public void setImageUrl(String imageUrl) {
-		this.imageUrl = imageUrl;
-	}
-
-
-
-
-	private List<ProductImage> productImages;
-
-	public List<ProductImage> getProductImages() {
-		return productImages;
-	}
-
-	public void setProductImages(List<ProductImage> productImages) {
-		this.productImages = productImages;
-	}
 
 	public String getVariantId() {
 		return variantId;
@@ -194,5 +157,35 @@ public class ProductVariant {
 		this.createdAt = createdAt;
 	}
 
-	
+	public List<String> getImageUrls() {
+		return imageUrls;
+	}
+
+	public void setImageUrls(List<String> imageUrls) {
+		this.imageUrls = imageUrls;
+	}
+
+	public String getCoverImageUrl() {
+		return coverImageUrl;
+	}
+
+	public void setCoverImageUrl(String coverImageUrl) {
+		this.coverImageUrl = coverImageUrl;
+	}
+
+	public String getRating() {
+		return rating;
+	}
+
+	public void setRating(String rating) {
+		this.rating = rating;
+	}
+
+	public String getReview() {
+		return review;
+	}
+
+	public void setReview(String review) {
+		this.review = review;
+	}
 }

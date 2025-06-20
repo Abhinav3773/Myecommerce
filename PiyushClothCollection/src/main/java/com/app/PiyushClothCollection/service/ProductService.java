@@ -3,6 +3,7 @@ package com.app.PiyushClothCollection.service;
 import java.io.IOException;
 import java.util.List;
 
+import com.app.PiyushClothCollection.dto.ProductVariantDTO;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.app.PiyushClothCollection.dto.ProductDTO;
@@ -18,6 +19,8 @@ public interface ProductService {
 	
 	
 	public Product createProduct(ProductDTO productDTO) throws IOException;
+
+	public Product createVariant(String productId, ProductVariantDTO productVariantDTO) throws IOException;
 	
 	public Product updateProduct(String id, ProductDTO productDTO) throws IOException;
 	
@@ -27,6 +30,6 @@ public interface ProductService {
 	
 	public List<ProductDTO> getProductsByCategory(String categoryName) throws IOException;
 	
-	public List<Product> filterProducts(String color, String work, String type, String fabric) throws IOException;
+	public List<Product> filterProducts(String color, String work, String type, String fabric, Double minPrice, Double maxPrice) throws IOException;
 	
 }

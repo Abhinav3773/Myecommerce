@@ -3,6 +3,8 @@ package com.app.PiyushClothCollection.api;
 import java.io.IOException;
 import java.util.List;
 
+import com.app.PiyushClothCollection.dto.ProductVariantDTO;
+import com.app.PiyushClothCollection.entity.ProductVariant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
@@ -65,6 +67,12 @@ public class ProductAPI {
     	return new ResponseEntity<>(product, HttpStatus.CREATED);
     }
 
+    @PostMapping("/add-variant/{productId}")
+    public ResponseEntity<Product> createVariant(@PathVariable String productId, @RequestBody ProductVariantDTO productVariantDTO) throws IOException{
+        Product product = productService.createVariant(productId, productVariantDTO);
+        return new ResponseEntity<>(product, HttpStatus.CREATED);
+    }
+
 //    To Update any product
     
     @PutMapping("/update-prod/{id}")
@@ -108,9 +116,11 @@ public class ProductAPI {
             @RequestParam(required = false) String color,
             @RequestParam(required = false) String work,
             @RequestParam(required = false) String type,
-            @RequestParam(required = false) String fabric) throws IOException {
+            @RequestParam(required = false) String fabric,
+            @RequestParam(required = false) Double minPrice,
+            @RequestParam(required = false) Double maxPrice) throws IOException {
         
-        List<Product> products = productService.filterProducts(color, work, type, fabric);
+        List<Product> products = productService.filterProducts(color, work, type, fabric, minPrice, maxPrice);
         return ResponseEntity.ok(products);
     }
 

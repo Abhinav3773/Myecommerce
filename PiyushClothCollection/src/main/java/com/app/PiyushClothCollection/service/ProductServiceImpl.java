@@ -1,11 +1,12 @@
 package com.app.PiyushClothCollection.service;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
+import com.app.PiyushClothCollection.dto.ProductVariantDTO;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -25,7 +26,6 @@ import com.app.PiyushClothCollection.entity.ProductVariant;
 import com.app.PiyushClothCollection.repository.CategoryRepository;
 import com.app.PiyushClothCollection.repository.ProductRepository;
 import com.app.PiyushClothCollection.repository.ProductVariantRepository;
-import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
 
 
 import java.util.stream.Collectors;
@@ -79,6 +79,19 @@ public class ProductServiceImpl implements ProductService{
 	@Override
 	public Product createProduct(ProductDTO productDTO) throws IOException {
 		Product product = ProductDTO.toEntity(productDTO);
+		productRepository.save(product);
+		return product;
+	}
+
+	public Product createVariant(String productId, ProductVariantDTO productVariantDTO) throws IOException{
+		Product product = productRepository.findByProductId(productId).orElseThrow(()-> new IOException("Product not found.."));
+		ProductVariant productVariantCheck = productRepository.findVariantByVariantId(productVariantDTO.getVariantId());
+
+		if(productVariantCheck != null){
+			throw new IOException("Variant with same variantId is already exsist!!");
+		}
+		ProductVariant productVariant = ProductVariantDTO.toEntity(productVariantDTO);
+		product.setProductVariants(List.of(productVariant));
 		productRepository.save(product);
 		return product;
 	}
@@ -167,54 +180,69 @@ public class ProductServiceImpl implements ProductService{
 	
 
 	@Override
-	public List<Product> filterProducts(String color, String work, String type, String fabric) {
-	    Query query = new Query();
+	public List<Product> filterProducts(String color, String work, String type, String fabric, Double minPrice, Double maxPrice) {
+		Query query = new Query();
 
-	    // Build criteria for at least one matching variant
-	    List<Criteria> variantCriteria = new ArrayList<>();
-	    if (color != null && !color.isEmpty()) {
-	        variantCriteria.add(Criteria.where("productVariants.color").regex("^" + color + "$", "i"));
-	    }
-	    if (work != null && !work.isEmpty()) {
-	        variantCriteria.add(Criteria.where("productVariants.work").regex("^" + work + "$", "i"));
-	    }
-	    if (type != null && !type.isEmpty()) {
-	        variantCriteria.add(Criteria.where("productVariants.type").regex("^" + type + "$", "i"));
-	    }
-	    if (fabric != null && !fabric.isEmpty()) {
-	        variantCriteria.add(Criteria.where("productVariants.fabric").regex("^" + fabric + "$", "i"));
-	    }
-	    if (!variantCriteria.isEmpty()) {
-	        query.addCriteria(new Criteria().andOperator(variantCriteria.toArray(new Criteria[0])));
-	    }
+		// Build criteria for at least one matching variant
+		List<Criteria> variantCriteria = new ArrayList<>();
+		if (color != null && !color.isEmpty()) {
+			variantCriteria.add(Criteria.where("productVariants.color").regex("^" + color + "$", "i"));
+		}
+		if (work != null && !work.isEmpty()) {
+			variantCriteria.add(Criteria.where("productVariants.work").regex("^" + work + "$", "i"));
+		}
+		if (type != null && !type.isEmpty()) {
+			variantCriteria.add(Criteria.where("productVariants.type").regex("^" + type + "$", "i"));
+		}
+		if (fabric != null && !fabric.isEmpty()) {
+			variantCriteria.add(Criteria.where("productVariants.fabric").regex("^" + fabric + "$", "i"));
+		}
+		if (!variantCriteria.isEmpty()) {
+			query.addCriteria(new Criteria().andOperator(variantCriteria.toArray(new Criteria[0])));
+		}
 
-	    List<Product> products = mongoTemplate.find(query, Product.class);
+		List<Product> products = mongoTemplate.find(query, Product.class);
 
-	    // Now filter productVariants in-memory for each product
-	    return products.stream().map(product -> {
-	        List<ProductVariant> filteredVariants = product.getProductVariants().stream()
-	            .filter(variant -> {
-	                boolean matches = true;
-	                if (color != null && !color.isEmpty()) {
-	                    matches &= variant.getColor() != null && variant.getColor().equalsIgnoreCase(color);
-	                }
-	                if (work != null && !work.isEmpty()) {
-	                    matches &= variant.getWork() != null && variant.getWork().equalsIgnoreCase(work);
-	                }
-	                if (type != null && !type.isEmpty()) {
-	                    matches &= variant.getType() != null && variant.getType().equalsIgnoreCase(type);
-	                }
-	                if (fabric != null && !fabric.isEmpty()) {
-	                    matches &= variant.getFabric() != null && variant.getFabric().equalsIgnoreCase(fabric);
-	                }
-	                return matches;
-	            })
-	            
-	            .collect(Collectors.toList());
-	        product.setProductVariants(filteredVariants);
-	        return product;
-	    }).filter(product -> !product.getProductVariants().isEmpty())
-	      .collect(Collectors.toList());
+		// Now filter productVariants in-memory for each product, including price range
+		return products.stream().map(product -> {
+					List<ProductVariant> filteredVariants = product.getProductVariants().stream()
+							.filter(variant -> {
+								boolean matches = true;
+								if (color != null && !color.isEmpty()) {
+									matches &= variant.getColor() != null && variant.getColor().equalsIgnoreCase(color);
+								}
+								if (work != null && !work.isEmpty()) {
+									matches &= variant.getWork() != null && variant.getWork().equalsIgnoreCase(work);
+								}
+								if (type != null && !type.isEmpty()) {
+									matches &= variant.getType() != null && variant.getType().equalsIgnoreCase(type);
+								}
+								if (fabric != null && !fabric.isEmpty()) {
+									matches &= variant.getFabric() != null && variant.getFabric().equalsIgnoreCase(fabric);
+								}
+
+								// Calculate final price
+								BigDecimal basePrice = product.getBasePrice() != null ? product.getBasePrice() : BigDecimal.ZERO;
+								BigDecimal additionalPrice = variant.getAdditionalPrice() != null ? variant.getAdditionalPrice() : BigDecimal.ZERO;
+								int discountPercent = product.getDiscountPercent() != null ? product.getDiscountPercent() : 0;
+
+								BigDecimal priceBeforeDiscount = basePrice.add(additionalPrice);
+								BigDecimal discount = priceBeforeDiscount.multiply(BigDecimal.valueOf(discountPercent)).divide(BigDecimal.valueOf(100));
+								BigDecimal finalPrice = priceBeforeDiscount.subtract(discount);
+
+								if (minPrice != null && finalPrice.doubleValue() < minPrice) {
+									matches = false;
+								}
+								if (maxPrice != null && finalPrice.doubleValue() > maxPrice) {
+									matches = false;
+								}
+								return matches;
+							})
+							.collect(Collectors.toList());
+					product.setProductVariants(filteredVariants);
+					return product;
+				}).filter(product -> !product.getProductVariants().isEmpty())
+				.collect(Collectors.toList());
 	}
 
 	
