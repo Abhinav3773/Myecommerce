@@ -12,6 +12,8 @@ public class ProductVariant {
 
     private String productId;
 
+	private String description;
+
     private String sku;
 
     private String size;  // e.g. “S”, “M”, “L” (nullable)
@@ -187,5 +189,13 @@ public class ProductVariant {
 
 	public void setReview(String review) {
 		this.review = review;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
 	}
 }

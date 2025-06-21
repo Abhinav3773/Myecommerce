@@ -11,6 +11,8 @@ public class ProductVariantDTO {
 
 	private String productId;
 
+	private String description;
+
 	private String sku;
 
 	private String size;  // e.g. “S”, “M”, “L” (nullable)
@@ -188,6 +190,14 @@ public class ProductVariantDTO {
 		this.review = review;
 	}
 
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
 
 		public static ProductVariantDTO fromEntity(ProductVariant productVariant) {
 			ProductVariantDTO productVariantDTO = new ProductVariantDTO();
@@ -210,6 +220,7 @@ public class ProductVariantDTO {
 			productVariantDTO.setCoverImageUrl(productVariant.getCoverImageUrl());
 			productVariantDTO.setReview(productVariant.getReview());
 			productVariantDTO.setRating(productVariant.getRating());
+			productVariantDTO.setDescription(productVariant.getDescription());
 			
 			return productVariantDTO;
 		}
@@ -235,6 +246,7 @@ public class ProductVariantDTO {
 			productVariant.setCoverImageUrl(productVariantDTO.getCoverImageUrl());
 			productVariant.setReview(productVariantDTO.getReview());
 			productVariant.setRating(productVariantDTO.getRating());
+			productVariant.setDescription(productVariantDTO.getDescription());
 
 			return productVariant;
 		}
