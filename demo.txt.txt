@@ -4,7 +4,10 @@
 4. we need to check if we can store image in mongo using bson and fetch that in api call, or any alternate option from frontend.
 
 ================
+To export Database :
+ 
+1. Open MongoDB tool bin location from CMD: 
+2. Hit this command : mongodump --uri="mongodb://localhost:27017" --db=piyush_cloth_db --out="C:\Users\HP-PC\Downloads\db_dump"
 
-mongodump --uri="mongodb://localhost:27017" --db=piyush_cloth_db --out="C:\Users\abhis\Downloads\mongodb-database-tools-windows-x86_64-100.12.1\mongo_backup"
-
-mongorestore --uri="mongodb://localhost:27017" --db=piyush_cloth_db "C:\Users\abhis\Downloads\piyush_cloth_db\piyush_cloth_db"
+To Import Mongo Db :
+mongorestore --uri="mongodb://localhost:27017" --db=piyush_cloth_db "C:\Users\HP-PC\Downloads\db_dump\piyush_cloth_db"
