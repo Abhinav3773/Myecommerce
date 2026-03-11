@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.*;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/user")
 public class UserAPI {
@@ -29,6 +31,7 @@ public class UserAPI {
         }
         userDTO.setCreatedAt(Instant.now().toString());
         userDTO.setRole(userDTO.getRole() == null ? "USER" : userDTO.getRole());
+        userDTO.setStatus("ACTIVE");
         User saved = userService.saveUser(userDTO);
         return ResponseEntity.ok(saved);
     }
@@ -83,7 +86,7 @@ public class UserAPI {
     }
 
     // Update user details
-    @PutMapping("/{id}")
+    @PutMapping("/update-user/{id}")
     public ResponseEntity<?> updateUser(@PathVariable String id, @RequestBody UserDTO userDTO) throws IOException{
         User updated = userService.updateUser(id, userDTO);
         if (updated == null) {
@@ -91,6 +94,16 @@ public class UserAPI {
         }
         return ResponseEntity.ok(updated);
     }
+
+    @PutMapping("/update-status/{id}")
+    public ResponseEntity<?> updateUserStatus(@PathVariable String id, @RequestParam String status) throws IOException{
+        User updated = userService.updateUserStatus(id, status);
+        if (updated == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(updated);
+    }
+
 
     // Delete user
     @DeleteMapping("/{id}")
@@ -104,8 +117,8 @@ public class UserAPI {
 
     // Get all users (admin)
     @GetMapping("/all")
-    public ResponseEntity<List<User>> getAllUsers() throws IOException{
-        List<User> users = userService.getAllUsers();
+    public ResponseEntity<Map<Map<String,String>, Map<String,String>>> getAllUsers() throws IOException{
+        Map<Map<String,String>, Map<String,String>> users = userService.getAllUsers();
         if (users == null || users.isEmpty()) {
             return ResponseEntity.noContent().build();
         }

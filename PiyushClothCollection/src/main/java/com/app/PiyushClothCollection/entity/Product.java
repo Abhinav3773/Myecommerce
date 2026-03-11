@@ -21,7 +21,7 @@ public class Product {
 
     private String description; 
 
-    private String categoryId;
+    private String categoryName;
 
     private BigDecimal basePrice;
 
@@ -70,12 +70,12 @@ public class Product {
 		this.description = description;
 	}
 
-	public String getCategoryId() {
-		return categoryId;
+	public String getCategoryName() {
+		return categoryName;
 	}
 
-	public void setCategoryId(String categoryId) {
-		this.categoryId = categoryId;
+	public void setCategoryName(String categoryName) {
+		this.categoryName = categoryName;
 	}
 
 	public BigDecimal getBasePrice() {

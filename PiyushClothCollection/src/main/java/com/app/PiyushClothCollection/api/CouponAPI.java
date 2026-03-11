@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import com.app.PiyushClothCollection.entity.Coupon;
 import com.app.PiyushClothCollection.service.CouponService;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/coupon")
 public class CouponAPI {

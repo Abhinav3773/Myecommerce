@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.app.PiyushClothCollection.dto.OrderDTO;
 import com.app.PiyushClothCollection.entity.Order;
+import org.springframework.web.bind.annotation.PathVariable;
 
 public interface OrderService {
 	
@@ -22,6 +23,7 @@ public interface OrderService {
 	
 	public boolean deleteOrder(String orderId) throws IOException;
 	
-	public List<Order> getAllOrders() throws IOException;
+	public List<OrderDTO> getAllOrders() throws IOException;
 
+	public List<OrderDTO> getAllOrdersByUserId(String userId) throws IOException;
 }

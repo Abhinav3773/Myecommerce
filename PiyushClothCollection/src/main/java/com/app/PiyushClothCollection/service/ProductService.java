@@ -15,7 +15,7 @@ public interface ProductService {
 	
 	public ProductDTO getProduct(String id) throws IOException;
 	
-	public ProductDTO getProductWithVariant(String id, String variantId) throws IOException;
+	public ProductDTO getProductWithVariant(String productId, String variantId) throws IOException;
 	
 	
 	public Product createProduct(ProductDTO productDTO) throws IOException;
@@ -30,6 +30,6 @@ public interface ProductService {
 	
 	public List<ProductDTO> getProductsByCategory(String categoryName) throws IOException;
 	
-	public List<Product> filterProducts(String color, String work, String type, String fabric, Double minPrice, Double maxPrice) throws IOException;
+	public List<Product> filterProducts(List<String> color, List<String> work, List<String> type, List<String> fabric, List<String> categoryName,  Double minPrice, Double maxPrice) throws IOException;
 	
 }

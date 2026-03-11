@@ -184,8 +184,6 @@ private String id;
 	public void setPaymentStatus(String paymentStatus) {
 		this.paymentStatus = paymentStatus;
 	}
-    
-    
-    
+
     
 }

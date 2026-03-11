@@ -29,6 +29,14 @@ private String id;
 
     private String createdAt;
 
+	private String status;
+
+	private String assignToUsers;
+
+	private String assignToProducts;
+
+	private String assignToCategories;
+
 	public String getId() {
 		return id;
 	}
@@ -125,6 +133,38 @@ private String id;
 		this.createdAt = createdAt;
 	}
 
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getAssignToUsers() {
+		return assignToUsers;
+	}
+
+	public void setAssignToUsers(String assignToUsers) {
+		this.assignToUsers = assignToUsers;
+	}
+
+	public String getAssignToProducts() {
+		return assignToProducts;
+	}
+
+	public void setAssignToProducts(String assignToProducts) {
+		this.assignToProducts = assignToProducts;
+	}
+
+	public String getAssignToCategories() {
+		return assignToCategories;
+	}
+
+	public void setAssignToCategories(String assignToCategories) {
+		this.assignToCategories = assignToCategories;
+	}
+
 	public static CouponDTO fromEntity(Coupon coupon) {
 		CouponDTO dto = new CouponDTO();
 		dto.setId(coupon.getId());
@@ -139,6 +179,10 @@ private String id;
 		dto.setUsageLimit(coupon.getUsageLimit());
 		dto.setUsagePerUser(coupon.getUsagePerUser());
 		dto.setCreatedAt(coupon.getCreatedAt());
+		dto.setStatus(coupon.getStatus());
+		dto.setAssignToUsers(coupon.getAssignToUsers());
+		dto.setAssignToProducts(coupon.getAssignToProducts());
+		dto.setAssignToCategories(coupon.getAssignToCategories());
 		return dto;
 	}
 
@@ -156,6 +200,10 @@ private String id;
 		coupon.setUsageLimit(dto.getUsageLimit());
 		coupon.setUsagePerUser(dto.getUsagePerUser());
 		coupon.setCreatedAt(dto.getCreatedAt());
+		coupon.setStatus(dto.getStatus());
+		coupon.setAssignToUsers(dto.getAssignToUsers());
+		coupon.setAssignToProducts(dto.getAssignToProducts());
+		coupon.setAssignToCategories(dto.getAssignToCategories());
 		return coupon;
 	}
     

@@ -1,11 +1,8 @@
 package com.app.PiyushClothCollection.entity;
 
-import com.app.PiyushClothCollection.dto.CouponDTO;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-
 import java.math.BigDecimal;
-import java.time.LocalDate;
 
 @Document(collection = "coupons")
 public class Coupon {
@@ -34,6 +31,14 @@ public class Coupon {
     private Integer usagePerUser; // nullable
 
     private String createdAt;
+
+	private String status;
+
+	private String assignToUsers;
+
+	private String assignToProducts;
+
+	private String assignToCategories;
 
 	public String getId() {
 		return id;
@@ -131,7 +136,36 @@ public class Coupon {
 		this.createdAt = createdAt;
 	}
 
-    
-    
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getAssignToUsers() {
+		return assignToUsers;
+	}
+
+	public void setAssignToUsers(String assignToUsers) {
+		this.assignToUsers = assignToUsers;
+	}
+
+	public String getAssignToProducts() {
+		return assignToProducts;
+	}
+
+	public void setAssignToProducts(String assignToProducts) {
+		this.assignToProducts = assignToProducts;
+	}
+
+	public String getAssignToCategories() {
+		return assignToCategories;
+	}
+
+	public void setAssignToCategories(String assignToCategories) {
+		this.assignToCategories = assignToCategories;
+	}
 }
 

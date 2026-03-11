@@ -16,9 +16,7 @@ public class AddressDTO {
     
     private String email;
 
-    private String line1;
-
-    private String line2; 
+	private String address;
 
     private String city;
 
@@ -54,20 +52,12 @@ public class AddressDTO {
 		this.userId = userId;
 	}
 
-	public String getLine1() {
-		return line1;
+	public String getAddress() {
+		return address;
 	}
 
-	public void setLine1(String line1) {
-		this.line1 = line1;
-	}
-
-	public String getLine2() {
-		return line2;
-	}
-
-	public void setLine2(String line2) {
-		this.line2 = line2;
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 	public String getCity() {
@@ -142,8 +132,7 @@ public class AddressDTO {
 		addressDTO.setCreatedAt(address.getCreatedAt());
 		addressDTO.setEmail(address.getEmail());
 		addressDTO.setId(address.getId());
-		addressDTO.setLine1(address.getLine1());
-		addressDTO.setLine2(address.getLine2());
+		addressDTO.setAddress(address.getAddress());
 		addressDTO.setPrimaryPhone(address.getPrimaryPhone());
 		addressDTO.setSecondaryPhone(address.getSecondaryPhone());
 		addressDTO.setState(address.getState());
@@ -160,8 +149,7 @@ public class AddressDTO {
 		address.setCreatedAt(addressDTO.getCreatedAt());
 		address.setEmail(addressDTO.getEmail());
 		address.setId(null);
-		address.setLine1(addressDTO.getLine1());
-		address.setLine2(addressDTO.getLine2());
+		address.setAddress(addressDTO.getAddress());
 		address.setPrimaryPhone(addressDTO.getPrimaryPhone());
 		address.setSecondaryPhone(addressDTO.getSecondaryPhone());
 		address.setState(addressDTO.getState());

@@ -5,12 +5,14 @@ import org.springframework.data.mongodb.core.mapping.Field;
 import java.math.BigDecimal;
 import java.util.List;
 
-//@Document(collection = "productVariants")
+
 public class ProductVariant {
 
     private String variantId;
 
-    private String productId;
+//    private String productId;
+
+	private String name;
 
 	private String description;
 
@@ -55,13 +57,21 @@ public class ProductVariant {
 		this.variantId = variantId;
 	}
 
-	public String getProductId() {
-		return productId;
+//	public String getProductId() {
+//		return productId;
+//	}
+
+	public String getName() {
+		return name;
 	}
 
-	public void setProductId(String productId) {
-		this.productId = productId;
+	public void setName(String name) {
+		this.name = name;
 	}
+
+//	public void setProductId(String productId) {
+//		this.productId = productId;
+//	}
 
 	public String getSku() {
 		return sku;

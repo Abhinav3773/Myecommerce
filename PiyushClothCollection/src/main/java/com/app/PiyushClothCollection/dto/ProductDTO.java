@@ -20,7 +20,7 @@ public class ProductDTO {
 
     private String description; 
 
-    private String categoryId;
+    private String categoryName;
 
     private BigDecimal basePrice;
 
@@ -68,12 +68,12 @@ public class ProductDTO {
 		this.description = description;
 	}
 
-	public String getCategoryId() {
-		return categoryId;
+	public String getCategoryName() {
+		return categoryName;
 	}
 
-	public void setCategoryId(String categoryId) {
-		this.categoryId = categoryId;
+	public void setCategoryName(String categoryName) {
+		this.categoryName = categoryName;
 	}
 
 	public BigDecimal getBasePrice() {
@@ -137,7 +137,7 @@ public class ProductDTO {
 		ProductDTO productDTO = new ProductDTO();
 		productDTO.setId(product.getId());
 		productDTO.setBasePrice(product.getBasePrice());
-		productDTO.setCategoryId(product.getCategoryId());
+		productDTO.setCategoryName(product.getCategoryName());
 		productDTO.setCreatedAt(product.getCreatedAt());
 		productDTO.setDescription(product.getDescription());
 		productDTO.setDiscountPercent(product.getDiscountPercent());
@@ -148,7 +148,6 @@ public class ProductDTO {
 		productDTO.setSupplierId(product.getSupplierId());
 		productDTO.setProductVariants(product.getProductVariants());
 
-		
 		return productDTO;
 		
 	}
@@ -157,7 +156,7 @@ public class ProductDTO {
 		Product product = new Product();
 		product.setId(null);
 		product.setBasePrice(productDTO.getBasePrice());
-		product.setCategoryId(productDTO.getCategoryId());
+		product.setCategoryName(productDTO.getCategoryName());
 		product.setCreatedAt(productDTO.getCreatedAt());
 		product.setDescription(productDTO.getDescription());
 		product.setDiscountPercent(productDTO.getDiscountPercent());
@@ -168,7 +167,6 @@ public class ProductDTO {
 		product.setSupplierId(productDTO.getSupplierId());
 		product.setProductVariants(productDTO.getProductVariants());
 
-		
 		return product;
 		
 	}

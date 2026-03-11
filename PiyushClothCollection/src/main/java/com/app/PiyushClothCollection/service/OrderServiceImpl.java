@@ -4,9 +4,12 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.app.PiyushClothCollection.entity.User;
+import com.app.PiyushClothCollection.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +25,8 @@ public class OrderServiceImpl implements OrderService{
 
 	@Autowired
     private OrderRepository orderRepository;
+    @Autowired
+    private UserRepository userRepository;
 
     @Override
     public List<Order> getOrdersByUserId(String userId) throws IOException {
@@ -125,7 +130,34 @@ public class OrderServiceImpl implements OrderService{
     }
 
     @Override
-    public List<Order> getAllOrders() throws IOException{
-        return orderRepository.findAll();
+    public List<OrderDTO> getAllOrders() throws IOException{
+        Iterable<Order> orders = orderRepository.findAll();
+        List<OrderDTO> listOrderDTO = new ArrayList<>();
+
+        orders.forEach( order -> {
+            User userName = userRepository.findByUserId(order.getUserId()).orElse(null);
+            if(userName == null){
+                try {
+                    throw new IOException("User not found for order: " + order.getOrderId());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            OrderDTO orderDTO = OrderDTO.fromEntity(order);
+            orderDTO.setUserId(userName.getName());
+            listOrderDTO.add(orderDTO);
+        });
+        return listOrderDTO;
+    }
+
+    @Override
+    public List<OrderDTO> getAllOrdersByUserId(String userId) throws IOException {
+        List<Order> orders = orderRepository.findByUserId(userId);
+        List<OrderDTO> listOrderDTO = new ArrayList<>();
+        orders.forEach(order -> {
+            OrderDTO orderDTO = OrderDTO.fromEntity(order);
+            listOrderDTO.add(orderDTO);
+        });
+        return listOrderDTO;
     }
 }

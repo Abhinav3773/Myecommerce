@@ -13,19 +13,22 @@ import com.app.PiyushClothCollection.entity.ProductVariant;
 
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String>{
-	
-	List<Product> findByCategoryId(String categoryId);
+
+
+	List<Product> findByCategoryNameIgnoreCase(String categoryName);
 
 	Optional<Product> findByProductId(String productId);
 
 	//	@Query("{ 'productVariants.variantId': ?0 }")
 //    Product findByVariantId(String variantId);
-	
+
 	@Aggregation(pipeline = {
-	        "{ $unwind: '$productVariants' }",
-	        "{ $match: { 'productVariants.variantId': ?0 } }",
-	        "{ $replaceRoot: { newRoot: '$productVariants' } }"
-	    })
-	    ProductVariant findVariantByVariantId(String variantId);
+			"{ $match: { productId: ?0 } }",
+			"{ $unwind: '$productVariants' }",
+			"{ $match: { 'productVariants.variantId': ?1 } }",
+			"{ $replaceRoot: { newRoot: '$productVariants' } }",
+			"{ $limit: 1 }"
+	})
+	    ProductVariant findVariantByVariantId(String productId, String variantId);
 
 }

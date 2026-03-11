@@ -2,9 +2,12 @@ package com.app.PiyushClothCollection.service;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import com.app.PiyushClothCollection.dto.UserDTO;
 import com.app.PiyushClothCollection.entity.User;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 public interface UserService {
 
@@ -24,5 +27,7 @@ public interface UserService {
 	 
 	 public boolean deleteUser(String id) throws IOException;
 	 
-	 public List<User> getAllUsers() throws IOException;
+	 public Map<Map<String,String>, Map<String,String>> getAllUsers() throws IOException;
+
+	 public User updateUserStatus(String id, String status) throws IOException;
 }

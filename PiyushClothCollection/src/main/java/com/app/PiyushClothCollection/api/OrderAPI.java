@@ -5,20 +5,13 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.app.PiyushClothCollection.dto.OrderDTO;
 import com.app.PiyushClothCollection.entity.Order;
 import com.app.PiyushClothCollection.service.OrderService;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/order")
 public class OrderAPI {
@@ -108,8 +101,17 @@ public class OrderAPI {
 
     // Get all orders (admin use)
     @GetMapping("/all")
-    public ResponseEntity<List<Order>> getAllOrders() throws IOException{
-        List<Order> orders = orderService.getAllOrders();
+    public ResponseEntity<List<OrderDTO>> getAllOrders() throws IOException{
+        List<OrderDTO> orders = orderService.getAllOrders();
+        if (orders == null || orders.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(orders);
+    }
+
+    @GetMapping("/order-all/{userId}")
+    public ResponseEntity<List<OrderDTO>> getAllOrdersByUserId(@PathVariable String userId) throws IOException{
+        List<OrderDTO> orders = orderService.getAllOrdersByUserId(userId);
         if (orders == null || orders.isEmpty()) {
             return ResponseEntity.noContent().build();
         }

@@ -26,7 +26,7 @@ public class Payment {
 
     private String status;
 
-    private String transactionId; // from gateway, if any
+    private String transactionId;
 
     private String createdAt;
 

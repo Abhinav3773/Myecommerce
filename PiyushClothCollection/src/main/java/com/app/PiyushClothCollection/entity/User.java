@@ -9,6 +9,8 @@ public class User {
     @Id
     private String id;
 
+	private String userId;
+
     private String name;
 
     private String email;
@@ -20,6 +22,8 @@ public class User {
     private String role;
 
     private String createdAt;
+
+	private String status;
 
 	public String getId() {
 		return id;
@@ -76,6 +80,20 @@ public class User {
 	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
-    
-    
+
+	public String getUserId() {
+		return userId;
+	}
+
+	public void setUserId(String userId) {
+		this.userId = userId;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
 }

@@ -45,8 +45,7 @@ public class AddressServiceImpl implements AddressService{
         existing.setPrimaryPhone(addressDTO.getPrimaryPhone());
         existing.setSecondaryPhone(addressDTO.getSecondaryPhone());
         existing.setEmail(addressDTO.getEmail());
-        existing.setLine1(addressDTO.getLine1());
-        existing.setLine2(addressDTO.getLine2());
+        existing.setAddress(addressDTO.getAddress());
         existing.setCity(addressDTO.getCity());
         existing.setState(addressDTO.getState());
         existing.setZip(addressDTO.getZip());

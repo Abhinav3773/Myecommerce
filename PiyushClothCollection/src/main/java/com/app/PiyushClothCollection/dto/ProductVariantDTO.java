@@ -9,7 +9,9 @@ import com.app.PiyushClothCollection.entity.ProductVariant;
 public class ProductVariantDTO {
 	private String variantId;
 
-	private String productId;
+//	private String productId;
+
+	private String name;
 
 	private String description;
 
@@ -54,12 +56,12 @@ public class ProductVariantDTO {
 		this.variantId = variantId;
 	}
 
-	public String getProductId() {
-		return productId;
+	public String getName() {
+		return name;
 	}
 
-	public void setProductId(String productId) {
-		this.productId = productId;
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public String getSku() {
@@ -204,10 +206,11 @@ public class ProductVariantDTO {
 			
 			productVariantDTO.setAdditionalPrice(productVariant.getAdditionalPrice());
 			productVariantDTO.setBarcode(productVariant.getBarcode());
+			productVariantDTO.setName(productVariant.getName());
 			productVariantDTO.setColor(productVariant.getColor());
 			productVariantDTO.setCreatedAt(productVariant.getCreatedAt());
 			productVariantDTO.setFabric(productVariant.getFabric());
-			productVariantDTO.setProductId(productVariant.getProductId());
+//			productVariantDTO.setProductId(productVariant.getProductId());
 			productVariantDTO.setSize(productVariant.getSize());
 			productVariantDTO.setSku(productVariant.getSku());
 			productVariantDTO.setStockQty(productVariant.getStockQty());
@@ -230,10 +233,11 @@ public class ProductVariantDTO {
 			
 			productVariant.setAdditionalPrice(productVariantDTO.getAdditionalPrice());
 			productVariant.setBarcode(productVariantDTO.getBarcode());
+			productVariant.setName(productVariantDTO.getName());
 			productVariant.setColor(productVariantDTO.getColor());
 			productVariant.setCreatedAt(productVariantDTO.getCreatedAt());
 			productVariant.setFabric(productVariantDTO.getFabric());
-			productVariant.setProductId(productVariantDTO.getProductId());
+//			productVariant.setProductId(productVariantDTO.getProductId());
 			productVariant.setSize(productVariantDTO.getSize());
 			productVariant.setSku(productVariantDTO.getSku());
 			productVariant.setStockQty(productVariantDTO.getStockQty());

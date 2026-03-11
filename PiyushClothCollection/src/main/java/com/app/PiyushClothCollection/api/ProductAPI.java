@@ -41,14 +41,13 @@ public class ProductAPI {
     }
 	
 // Fetch a specific variant of a product
-	
-	@GetMapping("/get-prod/{id}/{variantId}")
-    public ResponseEntity<ProductDTO> getProductWithVariant(@PathVariable String id, @PathVariable String variantId) throws IOException{
-    	ProductDTO productDTO = productService.getProductWithVariant(id,variantId);
-    	return new ResponseEntity<>(productDTO, HttpStatus.OK);
+
+    @GetMapping("/get-prod/{productId}/{variantId}")
+    public ResponseEntity<ProductDTO> getProductWithVariant(@PathVariable String productId, @PathVariable String variantId) throws IOException {
+        ProductDTO productDTO = productService.getProductWithVariant(productId, variantId);
+        return new ResponseEntity<>(productDTO, HttpStatus.OK);
     }
-	
-	
+
 	
 //	To Add a new product 
 //	http://localhost:8080/product/create-prod
@@ -59,9 +58,9 @@ public class ProductAPI {
     	return new ResponseEntity<>(product, HttpStatus.CREATED);
     }
 
-    @PostMapping("/add-variant/{productId}")
-    public ResponseEntity<Product> createVariant(@PathVariable String productId, @RequestBody ProductVariantDTO productVariantDTO) throws IOException{
-        Product product = productService.createVariant(productId, productVariantDTO);
+    @PostMapping("/add-variant/{id}")
+    public ResponseEntity<Product> createVariant(@PathVariable String id, @RequestBody ProductVariantDTO productVariantDTO) throws IOException{
+        Product product = productService.createVariant(id, productVariantDTO);
         return new ResponseEntity<>(product, HttpStatus.CREATED);
     }
 
@@ -103,16 +102,30 @@ public class ProductAPI {
 //    Filter Api : to fetch the list of products on the basis of the filters selected (color, work, type, fabric)
 //    http://localhost:8080/product/filter-prod?color=Red&work=Embroidery
     
+//    @GetMapping("/filter-prod")
+//    public ResponseEntity<List<Product>> filterProducts(
+//            @RequestParam(required = false) String color,
+//            @RequestParam(required = false) String work,
+//            @RequestParam(required = false) String type,
+//            @RequestParam(required = false) String fabric,
+//            @RequestParam(required = false) Double minPrice,
+//            @RequestParam(required = false) Double maxPrice) throws IOException {
+//
+//        List<Product> products = productService.filterProducts(color, work, type, fabric, minPrice, maxPrice);
+//        return ResponseEntity.ok(products);
+//    }
+
     @GetMapping("/filter-prod")
     public ResponseEntity<List<Product>> filterProducts(
-            @RequestParam(required = false) String color,
-            @RequestParam(required = false) String work,
-            @RequestParam(required = false) String type,
-            @RequestParam(required = false) String fabric,
+            @RequestParam(required = false) List<String> color,
+            @RequestParam(required = false) List<String> work,
+            @RequestParam(required = false) List<String> type,
+            @RequestParam(required = false) List<String> fabric,
+            @RequestParam(required = false) List<String> categoryName,
             @RequestParam(required = false) Double minPrice,
             @RequestParam(required = false) Double maxPrice) throws IOException {
-        
-        List<Product> products = productService.filterProducts(color, work, type, fabric, minPrice, maxPrice);
+
+        List<Product> products = productService.filterProducts(color, work, type, fabric, categoryName, minPrice, maxPrice);
         return ResponseEntity.ok(products);
     }
 
